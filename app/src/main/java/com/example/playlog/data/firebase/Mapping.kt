@@ -13,18 +13,57 @@ import com.example.playlog.model.UserProfile
 internal object Mapping {
     private val USERNAME = Regex("^[A-Za-z0-9_]{3,20}$")
 
+    /**
+     * Checks a username: 3 to 20 letters, digits or _.
+     *
+     * @param username the username to check
+     * @return an error message, or null if the username is fine
+     */
     fun usernameError(username: String): String? = when {
         username.length !in 3..20 -> "Username must be 3 to 20 characters."
         !USERNAME.matches(username) -> "Username can only contain letters, digits and _."
         else -> null
     }
 
+    /**
+     * Reads a text field.
+     *
+     * @param key name of the field
+     * @return the text, or null
+     */
     private fun Map<String, Any?>.str(key: String) = this[key] as? String
+
+    /**
+     * Reads a number field as a Long.
+     *
+     * @param key name of the field
+     * @return the number, or null
+     */
     private fun Map<String, Any?>.long(key: String) = (this[key] as? Number)?.toLong()
+
+    /**
+     * Reads a number field as an Int. Firestore gives every whole number as a Long.
+     *
+     * @param key name of the field
+     * @return the number, or null
+     */
     private fun Map<String, Any?>.int(key: String) = (this[key] as? Number)?.toInt()
+
+    /**
+     * Reads a list of texts.
+     *
+     * @param key name of the field
+     * @return the texts, or an empty list
+     */
     private fun Map<String, Any?>.strings(key: String) =
         (this[key] as? List<*>)?.filterIsInstance<String>() ?: emptyList()
 
+    /**
+     * Turns a profile into the data saved in users/{uid}. The email is not saved.
+     *
+     * @param p the profile
+     * @return the Firestore data
+     */
     fun profileToMap(p: UserProfile): Map<String, Any?> = mapOf(
         "username" to p.username,
         "usernameLower" to p.username.lowercase(),
@@ -32,6 +71,13 @@ internal object Mapping {
         "favoriteGenres" to p.favoriteGenres
     )
 
+    /**
+     * Turns the data of users/{uid} into a profile.
+     *
+     * @param uid id of the user
+     * @param m data of the document
+     * @return the profile
+     */
     fun profileFromMap(uid: String, m: Map<String, Any?>) = UserProfile(
         uid = uid,
         username = m.str("username") ?: "",
@@ -40,6 +86,12 @@ internal object Mapping {
         favoriteGenres = m.strings("favoriteGenres")
     )
 
+    /**
+     * Turns a library entry into Firestore data.
+     *
+     * @param e the entry
+     * @return the Firestore data
+     */
     fun entryToMap(e: LibraryEntry): Map<String, Any?> = mapOf(
         "gameId" to e.gameId,
         "gameName" to e.gameName,
@@ -50,6 +102,12 @@ internal object Mapping {
         "updatedAt" to e.updatedAt
     )
 
+    /**
+     * Turns Firestore data into a library entry.
+     *
+     * @param m data of the document
+     * @return the entry, or null if the game id is missing
+     */
     fun entryFromMap(m: Map<String, Any?>): LibraryEntry? {
         val gameId = m.int("gameId") ?: return null
         return LibraryEntry(
@@ -63,6 +121,12 @@ internal object Mapping {
         )
     }
 
+    /**
+     * Turns a review into Firestore data.
+     *
+     * @param r the review
+     * @return the Firestore data
+     */
     fun reviewToMap(r: Review): Map<String, Any?> = mapOf(
         "userId" to r.userId,
         "userName" to r.userName,
@@ -73,6 +137,12 @@ internal object Mapping {
         "createdAt" to r.createdAt
     )
 
+    /**
+     * Turns Firestore data into a review.
+     *
+     * @param m data of the document
+     * @return the review, or null if the author or the game is missing
+     */
     fun reviewFromMap(m: Map<String, Any?>): Review? {
         val userId = m.str("userId") ?: return null
         val gameId = m.int("gameId") ?: return null
@@ -87,9 +157,22 @@ internal object Mapping {
         )
     }
 
+    /**
+     * Turns a game of a list into Firestore data.
+     *
+     * @param i the game of the list
+     * @return the Firestore data
+     */
     fun itemToMap(i: ListItem): Map<String, Any?> =
         mapOf("gameId" to i.gameId, "gameName" to i.gameName, "imageUrl" to i.imageUrl)
 
+    /**
+     * Turns Firestore data into a list. Broken games are skipped.
+     *
+     * @param id id of the document
+     * @param m data of the document
+     * @return the list
+     */
     fun listFromMap(id: String, m: Map<String, Any?>) = GameList(
         id = id,
         name = m.str("name") ?: "",
@@ -103,8 +186,21 @@ internal object Mapping {
         updatedAt = m.long("updatedAt") ?: 0L
     )
 
+    /**
+     * Turns Firestore data into a friend.
+     *
+     * @param uid id of the friend
+     * @param m data of the document
+     * @return the friend
+     */
     fun friendFromMap(uid: String, m: Map<String, Any?>) = Friend(uid, m.str("username") ?: "")
 
+    /**
+     * Turns an activity into Firestore data.
+     *
+     * @param a the activity
+     * @return the Firestore data
+     */
     fun activityToMap(a: ActivityItem): Map<String, Any?> = mapOf(
         "userId" to a.userId,
         "userName" to a.userName,
@@ -115,6 +211,12 @@ internal object Mapping {
         "createdAt" to a.createdAt
     )
 
+    /**
+     * Turns Firestore data into an activity.
+     *
+     * @param m data of the document
+     * @return the activity, or null if its type, author or game is missing
+     */
     fun activityFromMap(m: Map<String, Any?>): ActivityItem? {
         val type = ActivityType.entries.find { it.name == m.str("type") } ?: return null
         return ActivityItem(
@@ -128,6 +230,13 @@ internal object Mapping {
         )
     }
 
+    /**
+     * Picks what to show friends after a library save. A new rating wins over a new status.
+     *
+     * @param previous the entry before the save, null for a new game
+     * @param entry the entry that was saved
+     * @return the kind of activity and its detail, or null if nothing changed
+     */
     fun activityForSave(previous: LibraryEntry?, entry: LibraryEntry): Pair<ActivityType, String>? = when {
         entry.rating > 0 && entry.rating != previous?.rating -> ActivityType.RATING to entry.rating.toString()
         entry.status != previous?.status -> ActivityType.STATUS to entry.status.label

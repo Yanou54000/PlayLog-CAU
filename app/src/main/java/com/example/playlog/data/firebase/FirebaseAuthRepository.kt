@@ -44,6 +44,12 @@ class FirebaseAuthRepository : AuthRepository {
         CurrentUser.clear()
     }
 
+    /**
+     * Runs a Firebase Auth call and turns its errors into messages a user can understand.
+     *
+     * @param block the call to run
+     * @return the result of the call
+     */
     private suspend fun <T> readable(block: suspend () -> T): T = try {
         block()
     } catch (e: FirebaseAuthWeakPasswordException) {

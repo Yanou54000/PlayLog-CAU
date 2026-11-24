@@ -5,6 +5,11 @@ import com.example.playlog.model.ActivityItem
 import com.example.playlog.model.Friend
 
 class FirebaseFriendRepository : FriendRepository {
+    /**
+     * Gives the friends collection of the logged-in user.
+     *
+     * @return users/{uid}/friends
+     */
     private fun friends() = userDoc().collection("friends")
 
     override suspend fun getFriends(): List<Friend> =

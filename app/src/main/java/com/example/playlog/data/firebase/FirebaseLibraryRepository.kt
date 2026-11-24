@@ -4,6 +4,11 @@ import com.example.playlog.data.LibraryRepository
 import com.example.playlog.model.LibraryEntry
 
 class FirebaseLibraryRepository : LibraryRepository {
+    /**
+     * Gives the library collection of the logged-in user.
+     *
+     * @return users/{uid}/library
+     */
     private fun library() = userDoc().collection("library")
 
     override suspend fun getLibrary(): List<LibraryEntry> =
@@ -24,6 +29,11 @@ class FirebaseLibraryRepository : LibraryRepository {
         }
     }
 
+    /**
+     * Copies the library rating into the review of the same game, when there is one.
+     *
+     * @param entry the saved library entry
+     */
     private suspend fun syncReviewRating(entry: LibraryEntry) {
         val review = db.collection("reviews").document("${requireUid()}_${entry.gameId}")
         if (review.get().await().exists()) review.update("rating", entry.rating).await()

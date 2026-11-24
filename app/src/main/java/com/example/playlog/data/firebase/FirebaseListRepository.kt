@@ -5,6 +5,11 @@ import com.example.playlog.model.GameList
 import com.example.playlog.model.ListItem
 
 class FirebaseListRepository : ListRepository {
+    /**
+     * Gives the lists collection of the logged-in user.
+     *
+     * @return users/{uid}/lists
+     */
     private fun lists() = userDoc().collection("lists")
 
     override suspend fun getLists(): List<GameList> =
@@ -53,12 +58,24 @@ class FirebaseListRepository : ListRepository {
         saveItems(listId, list.items.filterNot { it.gameId == gameId })
     }
 
+    /**
+     * Replaces the games of a list.
+     *
+     * @param listId id of the list
+     * @param items the new games
+     */
     private suspend fun saveItems(listId: String, items: List<ListItem>) {
         lists().document(listId).update(
             mapOf("items" to items.map(Mapping::itemToMap), "updatedAt" to System.currentTimeMillis())
         ).await()
     }
 
+    /**
+     * Checks the name of a list. Throws if it is empty.
+     *
+     * @param name name typed by the user
+     * @return the name without spaces around it
+     */
     private fun requireName(name: String): String =
         name.trim().ifEmpty { throw IllegalArgumentException("The list needs a name.") }
 }

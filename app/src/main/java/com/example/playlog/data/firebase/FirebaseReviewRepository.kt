@@ -8,8 +8,19 @@ import com.google.firebase.firestore.QuerySnapshot
 class FirebaseReviewRepository : ReviewRepository {
     private val reviews get() = db.collection("reviews")
 
+    /**
+     * Builds the id of a review. One user has one review per game.
+     *
+     * @param gameId Steam id of the game
+     * @return "{uid}_{gameId}"
+     */
     private fun docId(gameId: Int) = "${requireUid()}_$gameId"
 
+    /**
+     * Turns the documents of a query into reviews.
+     *
+     * @return the reviews, newest first
+     */
     private fun QuerySnapshot.toReviews() =
         documents.mapNotNull { doc -> doc.data?.let(Mapping::reviewFromMap) }
             .sortedByDescending { it.createdAt }

@@ -88,5 +88,11 @@ object Genres {
         Genre("free-to-play", "Free To Play")
     )
 
+    /**
+     * Finds the name of a genre.
+     *
+     * @param slug slug of the genre
+     * @return the name, or the slug if the genre is unknown
+     */
     fun nameOf(slug: String): String = ALL.find { it.slug == slug }?.name ?: slug
 }
