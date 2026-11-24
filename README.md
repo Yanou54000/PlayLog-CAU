@@ -14,6 +14,15 @@ Team project for *Application Development for Mobile Computer* (CAU, Fall 2026).
 | Alexandre Guillaud | Recommendation algorithm |
 | Sami Hamrouni | Frontend and UX (Jetpack Compose) |
 
+## Test account
+
+To try the app without signing up, log in with:
+
+- Username: `prof_demo`
+- Password: `patate42`
+
+Log-in only asks for a username and a password, no email.
+
 ## Stack
 
 Kotlin · Android Studio · Jetpack Compose (Material 3) · Firebase Authentication ·
