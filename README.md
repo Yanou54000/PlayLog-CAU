@@ -1,10 +1,9 @@
 # PlayLog
 
 A game diary for Android: log the games you want to play, are playing or have finished,
-rate and review them, build lists, follow friends and get recommendations.
+rate and review them, build lists, add friends and get recommendations.
 
 Team project for *Application Development for Mobile Computer* (CAU, Fall 2026).
-Full specification: [docs/SPEC.md](docs/SPEC.md).
 
 ## Team
 
