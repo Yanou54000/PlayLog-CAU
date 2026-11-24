@@ -52,7 +52,6 @@ data class GameList(
 data class UserProfile(
     val uid: String,
     val username: String,
-    val email: String,
     val favoriteGenres: List<String> = emptyList()
 )
 

@@ -14,6 +14,7 @@ import com.example.playlog.model.UserProfile
 
 internal object Mapping {
     private val USERNAME = Regex("^[A-Za-z0-9_]{3,20}$")
+    private const val LOGIN_DOMAIN = "playlog.example.com"
 
     /**
      * Checks a username: 3 to 20 letters, digits or _.
@@ -26,6 +27,15 @@ internal object Mapping {
         !USERNAME.matches(username) -> "Username can only contain letters, digits and _."
         else -> null
     }
+
+    /**
+     * Builds the address Firebase Authentication needs for an account. Users only see their username: this address
+     * is never shown and no mail is ever sent to it.
+     *
+     * @param username the username, case does not matter
+     * @return "username@playlog.example.com", in lower case
+     */
+    fun loginEmail(username: String): String = "${username.trim().lowercase()}@$LOGIN_DOMAIN"
 
     /**
      * Reads a text field.
@@ -61,7 +71,7 @@ internal object Mapping {
         (this[key] as? List<*>)?.filterIsInstance<String>() ?: emptyList()
 
     /**
-     * Turns a profile into the data saved in users/{uid}. The email is not saved.
+     * Turns a profile into the data saved in users/{uid}.
      *
      * @param p the profile
      * @return the Firestore data
@@ -82,7 +92,6 @@ internal object Mapping {
     fun profileFromMap(uid: String, m: Map<String, Any?>) = UserProfile(
         uid = uid,
         username = m.str("username") ?: "",
-        email = m.str("email") ?: "",
         favoriteGenres = m.strings("favoriteGenres")
     )
 

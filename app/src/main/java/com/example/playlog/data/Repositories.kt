@@ -14,22 +14,21 @@ interface AuthRepository {
     val currentUserId: String?
 
     /**
-     * Creates a Firebase account and the profile that goes with it. Throws with a readable message if the
-     * form is invalid or the username is taken.
+     * Creates a Firebase account and the profile that goes with it. Throws with a readable message if the form is
+     * invalid or the username is taken.
      *
-     * @param email email address used to log in
+     * @param username 3 to 20 letters, digits or _, unique across the app; it is also what the user logs in with
      * @param password password, at least 6 characters
-     * @param username 3 to 20 letters, digits or _, unique across the app
      */
-    suspend fun signUp(email: String, password: String, username: String)
+    suspend fun signUp(username: String, password: String)
 
     /**
-     * Logs a user in. Throws with a readable message if the email or the password is wrong.
+     * Logs a user in. Throws with a readable message if the username or the password is wrong.
      *
-     * @param email email of the account
+     * @param username username of the account, case does not matter
      * @param password password of the account
      */
-    suspend fun logIn(email: String, password: String)
+    suspend fun logIn(username: String, password: String)
 
     /** Logs the current user out. */
     fun logOut()
@@ -37,7 +36,7 @@ interface AuthRepository {
 
 interface ProfileRepository {
     /**
-     * Reads the profile of a user. The email is only filled in for the logged-in user.
+     * Reads the profile of a user.
      *
      * @param uid id of the user
      * @return the profile, or null if this user has none

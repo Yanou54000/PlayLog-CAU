@@ -77,4 +77,9 @@ class MappingTest {
         assertEquals(Friend("u2", "luc"), Mapping.friendOf(request, "u1"))
         assertEquals(Friend("u1", "yanis"), Mapping.friendOf(request, "u2"))
     }
+
+    @Test
+    fun loginEmailIgnoresCaseAndSpaces() {
+        assertEquals("yanis_2@playlog.example.com", Mapping.loginEmail(" Yanis_2 "))
+    }
 }

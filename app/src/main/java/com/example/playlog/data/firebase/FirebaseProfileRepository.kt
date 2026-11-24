@@ -5,9 +5,7 @@ import com.example.playlog.model.UserProfile
 
 class FirebaseProfileRepository : ProfileRepository {
     override suspend fun getProfile(uid: String): UserProfile? {
-        val doc = userDoc(uid).get().await()
-        val email = if (uid == auth.currentUser?.uid) auth.currentUser?.email.orEmpty() else ""
-        return doc.data?.let { Mapping.profileFromMap(uid, it).copy(email = email) }
+        return userDoc(uid).get().await().data?.let { Mapping.profileFromMap(uid, it) }
     }
 
     override suspend fun updateProfile(favoriteGenres: List<String>) {
