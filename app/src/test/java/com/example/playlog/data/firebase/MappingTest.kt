@@ -1,8 +1,11 @@
 package com.example.playlog.data.firebase
 
 import com.example.playlog.model.ActivityType
+import com.example.playlog.model.Friend
+import com.example.playlog.model.FriendRequest
 import com.example.playlog.model.GameStatus
 import com.example.playlog.model.LibraryEntry
+import com.example.playlog.model.RequestStatus
 import com.example.playlog.model.Review
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -52,5 +55,26 @@ class MappingTest {
         assertEquals(ActivityType.RATING to "4", Mapping.activityForSave(entry, rated))
         val completed = entry.copy(status = GameStatus.COMPLETED)
         assertEquals(ActivityType.STATUS to "Completed", Mapping.activityForSave(entry, completed))
+    }
+
+    @Test
+    fun friendRequestRoundTrip() {
+        val request = FriendRequest("u1", "yanis", "u2", "luc", RequestStatus.ACCEPTED, 42L)
+        val stored = Mapping.requestToMap(request)
+        assertEquals("ACCEPTED", stored["status"])
+        assertEquals(request, Mapping.requestFromMap(stored))
+        assertEquals("u1_u2", request.id)
+    }
+
+    @Test
+    fun friendRequestWithoutStatusIsSkipped() {
+        assertNull(Mapping.requestFromMap(mapOf("fromUid" to "u1", "toUid" to "u2")))
+    }
+
+    @Test
+    fun friendIsTheOtherUser() {
+        val request = FriendRequest("u1", "yanis", "u2", "luc", RequestStatus.ACCEPTED)
+        assertEquals(Friend("u2", "luc"), Mapping.friendOf(request, "u1"))
+        assertEquals(Friend("u1", "yanis"), Mapping.friendOf(request, "u2"))
     }
 }

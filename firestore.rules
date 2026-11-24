@@ -48,5 +48,18 @@ service cloud.firestore {
       allow update: if owns(resource.data.userId) && owns(request.resource.data.userId);
       allow delete: if owns(resource.data.userId);
     }
+
+    match /friendRequests/{requestId} {
+      allow read, delete: if signedIn()
+        && (resource.data.fromUid == request.auth.uid || resource.data.toUid == request.auth.uid);
+      allow create: if owns(request.resource.data.fromUid)
+        && request.resource.data.toUid != request.auth.uid
+        && requestId == request.auth.uid + '_' + request.resource.data.toUid
+        && request.resource.data.status == 'PENDING';
+      allow update: if owns(resource.data.toUid)
+        && resource.data.status == 'PENDING'
+        && request.resource.data.status == 'ACCEPTED'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+    }
   }
 }

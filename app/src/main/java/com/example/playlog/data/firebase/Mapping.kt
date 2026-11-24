@@ -3,10 +3,12 @@ package com.example.playlog.data.firebase
 import com.example.playlog.model.ActivityItem
 import com.example.playlog.model.ActivityType
 import com.example.playlog.model.Friend
+import com.example.playlog.model.FriendRequest
 import com.example.playlog.model.GameList
 import com.example.playlog.model.GameStatus
 import com.example.playlog.model.LibraryEntry
 import com.example.playlog.model.ListItem
+import com.example.playlog.model.RequestStatus
 import com.example.playlog.model.Review
 import com.example.playlog.model.UserProfile
 
@@ -67,7 +69,6 @@ internal object Mapping {
     fun profileToMap(p: UserProfile): Map<String, Any?> = mapOf(
         "username" to p.username,
         "usernameLower" to p.username.lowercase(),
-        "bio" to p.bio,
         "favoriteGenres" to p.favoriteGenres
     )
 
@@ -82,7 +83,6 @@ internal object Mapping {
         uid = uid,
         username = m.str("username") ?: "",
         email = m.str("email") ?: "",
-        bio = m.str("bio") ?: "",
         favoriteGenres = m.strings("favoriteGenres")
     )
 
@@ -187,13 +187,47 @@ internal object Mapping {
     )
 
     /**
-     * Turns Firestore data into a friend.
+     * Turns a friend request into the data saved in friendRequests/{fromUid}_{toUid}.
      *
-     * @param uid id of the friend
+     * @param r the request
+     * @return the Firestore data
+     */
+    fun requestToMap(r: FriendRequest): Map<String, Any?> = mapOf(
+        "fromUid" to r.fromUid,
+        "fromName" to r.fromName,
+        "toUid" to r.toUid,
+        "toName" to r.toName,
+        "status" to r.status.name,
+        "createdAt" to r.createdAt
+    )
+
+    /**
+     * Turns Firestore data into a friend request.
+     *
      * @param m data of the document
+     * @return the request, or null if a user or the status is missing
+     */
+    fun requestFromMap(m: Map<String, Any?>): FriendRequest? {
+        val status = RequestStatus.entries.find { it.name == m.str("status") } ?: return null
+        return FriendRequest(
+            fromUid = m.str("fromUid") ?: return null,
+            fromName = m.str("fromName") ?: "",
+            toUid = m.str("toUid") ?: return null,
+            toName = m.str("toName") ?: "",
+            status = status,
+            createdAt = m.long("createdAt") ?: 0L
+        )
+    }
+
+    /**
+     * Gives the other user of an accepted request, seen from the logged-in user.
+     *
+     * @param r the accepted request
+     * @param uid id of the logged-in user
      * @return the friend
      */
-    fun friendFromMap(uid: String, m: Map<String, Any?>) = Friend(uid, m.str("username") ?: "")
+    fun friendOf(r: FriendRequest, uid: String): Friend =
+        if (r.fromUid == uid) Friend(r.toUid, r.toName) else Friend(r.fromUid, r.fromName)
 
     /**
      * Turns an activity into Firestore data.

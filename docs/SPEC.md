@@ -60,21 +60,28 @@ Team project requirements this spec answers:
   adds it as **Completed**.
 - Review: one text review per user per game (create, edit, delete). It carries the rating:
   a game must be rated before it can be reviewed, and changing the rating updates the review.
-- Lists: create (name + description), rename / edit description, delete, add a game from
-  the game detail screen, remove a game from the list screen.
+- Lists: create (name + description), rename / edit description, delete, remove a game from
+  the list screen. On the game detail screen, a heart next to the name opens the lists: tap
+  one to add or take out the game, or create a new list with the game in it. The heart is
+  filled when the game is in at least one list. The Library screen has "My lists" and
+  "Create a list" buttons at the bottom.
 
 ### F5 — Friends and activity
-- Add a friend by exact username. Friendship is one-way (like "follow"); remove at any time.
-- Friends screen shows the friend list and their recent activity (newest first, 30 items):
-  status changes, ratings, reviews.
+- Send a friend request by exact username. The other user sees it under "Friend requests"
+  and accepts or declines it; the sender can cancel it while it waits. If both users ask
+  each other, the second request accepts the first one. Friendship is mutual; either user
+  can remove it, for both of them.
+- Friends screen shows the requests, the friend list and the friends' recent activity
+  (newest first, 30 items): status changes, ratings, reviews.
+- On a game page, reviews written by friends come first, with a "Friend" badge.
 
 ### F6 — Recommendations (our algorithm)
 - Home shows "Recommended for you" with the reason ("Because you like RPG").
 - Algorithm described in section 6. Computed on the phone, in our own code.
 
 ### F7 — Profile
-- Username (read-only after sign-up), bio, favourite genres (chips from the fixed Steam
-  genre list). Favourite genres feed the recommender.
+- Username (read-only after sign-up), favourite genres (chips from the fixed Steam genre
+  list). Favourite genres feed the recommender.
 - Counters: games in library, reviews written.
 
 ## 4. Screens and navigation
@@ -109,10 +116,10 @@ UI rules (keep it simple):
 
 ```
 usernames/{usernameLower}        uid   (reserves the name: created once, never changed)
-users/{uid}                      username, usernameLower, bio, favoriteGenres[]
+users/{uid}                      username, usernameLower, favoriteGenres[]
 users/{uid}/library/{gameId}     gameId, gameName, imageUrl, genres[] (slugs), status, rating, updatedAt
 users/{uid}/lists/{listId}       name, description, items[{gameId, gameName, imageUrl}], updatedAt
-users/{uid}/friends/{friendUid}  username, addedAt
+friendRequests/{fromUid}_{toUid} fromUid, fromName, toUid, toName, status (PENDING | ACCEPTED), createdAt
 reviews/{uid}_{gameId}           userId, userName, gameId, gameName, rating, text, createdAt
 activities/{autoId}              userId, userName, type, gameId, gameName, detail, createdAt
 ```
@@ -125,8 +132,12 @@ activities/{autoId}              userId, userName, type, gameId, gameName, detai
   Profile screen reads it from Firebase Auth.
 - Activity feed: `whereIn("userId", friendIds)` (max 30 friends per query), sorted on the
   phone, so no composite index is needed.
+- Friends are the accepted `friendRequests` where the user is `fromUid` or `toUid` (two
+  equality queries, no composite index). Only the two users of a request can read or delete
+  it; only the receiver can accept it, and accepting changes nothing but `status`.
 - Security rules: `firestore.rules`. A user writes only under `users/{own uid}`, only
-  reviews and activities with their own `userId`; every logged-in user can read.
+  reviews and activities with their own `userId`; every logged-in user can read, except
+  friend requests.
 
 ### 5.3 Catalog: Steam Store + SteamSpy
 RAWG (the first choice) was down in November 2026 (HTTP 522), so the catalog moved to two
@@ -169,5 +180,4 @@ Content-based, on genres. Pure Kotlin, no Android dependency, unit-tested.
 
 ## 8. Out of scope
 
-Push notifications, offline mode, comments on reviews, mutual friend requests, images
-uploaded by users, iOS.
+Push notifications, offline mode, comments on reviews, images uploaded by users, iOS.

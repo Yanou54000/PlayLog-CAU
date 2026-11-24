@@ -2,6 +2,7 @@ package com.example.playlog.data
 
 import com.example.playlog.model.ActivityItem
 import com.example.playlog.model.Friend
+import com.example.playlog.model.FriendRequest
 import com.example.playlog.model.Game
 import com.example.playlog.model.GameList
 import com.example.playlog.model.LibraryEntry
@@ -44,12 +45,11 @@ interface ProfileRepository {
     suspend fun getProfile(uid: String): UserProfile?
 
     /**
-     * Saves the bio and the favourite genres of the logged-in user.
+     * Saves the favourite genres of the logged-in user.
      *
-     * @param bio short text shown on the profile
      * @param favoriteGenres genre slugs, for example "rpg"
      */
-    suspend fun updateProfile(bio: String, favoriteGenres: List<String>)
+    suspend fun updateProfile(favoriteGenres: List<String>)
 }
 
 interface LibraryRepository {
@@ -187,23 +187,52 @@ interface ListRepository {
 
 interface FriendRepository {
     /**
-     * Reads the friends of the logged-in user.
+     * Reads the friends of the logged-in user: everyone whose request was accepted, in either direction.
      *
      * @return the friends, sorted by username
      */
     suspend fun getFriends(): List<Friend>
 
     /**
-     * Adds a friend from their exact username, case does not matter. Throws if nobody has this username or if
-     * it is your own.
+     * Sends a friend request from the exact username, case does not matter. If that person already sent
+     * you a request, it is accepted instead. Throws if nobody has this username, if it is your own, if you
+     * are already friends or if your request is still waiting.
      *
      * @param username username to look for
-     * @return the friend that was added
+     * @return the request, with the ACCEPTED status when it made you friends at once
      */
-    suspend fun addFriend(username: String): Friend
+    suspend fun sendRequest(username: String): FriendRequest
 
     /**
-     * Removes a friend.
+     * Reads the friend requests other users sent to the logged-in user and that are still waiting.
+     *
+     * @return the requests, newest first
+     */
+    suspend fun incomingRequests(): List<FriendRequest>
+
+    /**
+     * Reads the friend requests the logged-in user sent and that are still waiting.
+     *
+     * @return the requests, newest first
+     */
+    suspend fun outgoingRequests(): List<FriendRequest>
+
+    /**
+     * Accepts a request received by the logged-in user. Both users are friends afterwards.
+     *
+     * @param request the request to accept
+     */
+    suspend fun acceptRequest(request: FriendRequest)
+
+    /**
+     * Deletes a waiting request: declines it when it was received, cancels it when it was sent.
+     *
+     * @param request the request to delete
+     */
+    suspend fun deleteRequest(request: FriendRequest)
+
+    /**
+     * Removes a friend, for both users.
      *
      * @param uid id of the friend
      */

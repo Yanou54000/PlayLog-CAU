@@ -53,11 +53,23 @@ data class UserProfile(
     val uid: String,
     val username: String,
     val email: String,
-    val bio: String = "",
     val favoriteGenres: List<String> = emptyList()
 )
 
 data class Friend(val uid: String, val username: String)
+
+enum class RequestStatus { PENDING, ACCEPTED }
+
+data class FriendRequest(
+    val fromUid: String,
+    val fromName: String,
+    val toUid: String,
+    val toName: String,
+    val status: RequestStatus = RequestStatus.PENDING,
+    val createdAt: Long = System.currentTimeMillis()
+) {
+    val id: String get() = "${fromUid}_$toUid"
+}
 
 enum class ActivityType { STATUS, RATING, REVIEW }
 

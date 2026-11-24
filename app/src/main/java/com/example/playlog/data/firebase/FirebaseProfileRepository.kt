@@ -10,7 +10,7 @@ class FirebaseProfileRepository : ProfileRepository {
         return doc.data?.let { Mapping.profileFromMap(uid, it).copy(email = email) }
     }
 
-    override suspend fun updateProfile(bio: String, favoriteGenres: List<String>) {
-        userDoc().update(mapOf("bio" to bio.trim(), "favoriteGenres" to favoriteGenres)).await()
+    override suspend fun updateProfile(favoriteGenres: List<String>) {
+        userDoc().update(mapOf("favoriteGenres" to favoriteGenres)).await()
     }
 }
