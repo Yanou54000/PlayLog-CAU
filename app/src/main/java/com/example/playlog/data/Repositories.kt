@@ -239,11 +239,12 @@ interface FriendRepository {
     suspend fun removeFriend(uid: String)
 
     /**
-     * Reads what the friends did lately: statuses, ratings and reviews.
+     * Reads what one user did lately: statuses, ratings and reviews.
      *
+     * @param uid id of the user
      * @return the 30 latest actions, newest first
      */
-    suspend fun friendActivity(): List<ActivityItem>
+    suspend fun activityOf(uid: String): List<ActivityItem>
 }
 
 interface CatalogRepository {

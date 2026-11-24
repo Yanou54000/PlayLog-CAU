@@ -80,12 +80,9 @@ class FirebaseFriendRepository : FriendRepository {
             .forEach { requests.document(it.id).delete().await() }
     }
 
-    override suspend fun friendActivity(): List<ActivityItem> {
-        val ids = getFriends().map { it.uid }.take(30)
-        if (ids.isEmpty()) return emptyList()
-        return db.collection("activities").whereIn("userId", ids).get().await().documents
+    override suspend fun activityOf(uid: String): List<ActivityItem> =
+        db.collection("activities").whereEqualTo("userId", uid).get().await().documents
             .mapNotNull { doc -> doc.data?.let(Mapping::activityFromMap) }
             .sortedByDescending { it.createdAt }
             .take(30)
-    }
 }
