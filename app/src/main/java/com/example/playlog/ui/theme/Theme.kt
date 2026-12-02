@@ -1,46 +1,69 @@
 package com.example.playlog.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = LavenderLight,
+    onPrimary = InkSoft,
+    primaryContainer = Violet,
+    onPrimaryContainer = Color.White,
+    secondaryContainer = Violet,
+    onSecondaryContainer = Color.White,
+    tertiary = Teal,
+    background = Ink,
+    onBackground = Color.White,
+    surface = Ink,
+    onSurface = Color.White,
+    surfaceVariant = InkRaised,
+    onSurfaceVariant = MutedLight,
+    surfaceContainer = InkSoft,
+    surfaceContainerHigh = InkSoft,
+    surfaceContainerHighest = InkRaised,
+    error = Coral
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+    primary = Violet,
+    onPrimary = Color.White,
+    primaryContainer = Lavender,
+    onPrimaryContainer = Violet,
+    secondary = Sky,
+    secondaryContainer = Violet,
+    onSecondaryContainer = Color.White,
+    tertiary = Teal,
+    background = Color.White,
+    onBackground = Ink,
+    surface = Color.White,
+    onSurface = Ink,
+    surfaceVariant = Lavender,
+    onSurfaceVariant = Muted,
+    surfaceContainer = Mist,
+    surfaceContainerHigh = Lavender,
+    surfaceContainerHighest = Lavender,
+    outline = LavenderDark,
+    outlineVariant = LavenderDark,
+    error = Coral
 )
 
+/**
+ * Theme of the app, with the colours of the project proposal: violet, lavender and navy. They are fixed so
+ * the app looks the same on every phone.
+ *
+ * @param darkTheme true to use the dark colours
+ * @param content the screens of the app
+ */
 @Composable
 fun PlayLogTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme,
         typography = Typography,
         content = content
     )
