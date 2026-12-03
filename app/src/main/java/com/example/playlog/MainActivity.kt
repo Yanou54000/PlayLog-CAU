@@ -11,18 +11,28 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.playlog.ui.PlayLogApp
 import com.example.playlog.ui.theme.PlayLogTheme
 import com.google.firebase.FirebaseApp
 
 class MainActivity : ComponentActivity() {
+    /**
+     * Starts the app. Shows PlayLog, or a message when app/google-services.json is missing.
+     *
+     * @param savedInstanceState state saved by Android, not used
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val firebaseReady = FirebaseApp.getApps(this).isNotEmpty()
         setContent {
             PlayLogTheme {
-                Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
-                    Text(if (firebaseReady) "PlayLog" else "Firebase is not configured. Add app/google-services.json (see README).")
+                if (firebaseReady) {
+                    PlayLogApp()
+                } else {
+                    Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+                        Text("Firebase is not configured. Add app/google-services.json (see README).")
+                    }
                 }
             }
         }
