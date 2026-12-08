@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="760" viewBox="0 0 360 760">
+  <defs><clipPath id="c"><rect x="0" y="0" width="360" height="760" rx="18"/></clipPath></defs>
+  <rect x="0" y="0" width="360" height="760" rx="18" fill="#ffffff"/>
+  <g clip-path="url(#c)">
+  <rect x="0" y="0" width="360" height="24" rx="0" fill="#e0e0e0"/>
+  <text x="180" y="250" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="bold" fill="#333333" text-anchor="middle">PlayLog</text>
+  <text x="180" y="280" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#333333" text-anchor="middle">Your game diary</text>
+  <rect x="24" y="310" width="312" height="52" rx="6" fill="#ffffff" stroke="#9e9e9e" stroke-width="1.5"/>
+  <text x="38" y="341.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#757575" text-anchor="start">Username</text>
+  <rect x="24" y="374" width="312" height="52" rx="6" fill="#ffffff" stroke="#9e9e9e" stroke-width="1.5"/>
+  <text x="38" y="405.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#757575" text-anchor="start">Password</text>
+  <rect x="24" y="442" width="312" height="44" rx="22.0" fill="#9e9e9e"/>
+  <text x="180.0" y="469.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Log in</text>
+  <text x="180" y="520" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="middle">No account? Sign up</text>
+  </g>
+  <rect x="1.5" y="1.5" width="357" height="757" rx="17" fill="none" stroke="#333333" stroke-width="3"/>
+</svg>

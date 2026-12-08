@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="760" viewBox="0 0 360 760">
+  <defs><clipPath id="c"><rect x="0" y="0" width="360" height="760" rx="18"/></clipPath></defs>
+  <rect x="0" y="0" width="360" height="760" rx="18" fill="#ffffff"/>
+  <g clip-path="url(#c)">
+  <rect x="0" y="0" width="360" height="24" rx="0" fill="#e0e0e0"/>
+  <rect x="0" y="24" width="360" height="56" rx="0" fill="#f2f2f2"/>
+  <text x="16" y="58" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="normal" fill="#333333" text-anchor="start">←</text>
+  <text x="52" y="58" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#333333" text-anchor="start">My lists</text>
+  <text x="344" y="58" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="end">New list</text>
+  <rect x="16" y="96" width="328" height="120" rx="10" fill="#e0e0e0"/>
+  <text x="32" y="124" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#333333" text-anchor="start">List name</text>
+  <rect x="32" y="138" width="220" height="8" rx="4" fill="#bdbdbd"/>
+  <text x="32" y="168" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="start">3 games</text>
+  <text x="32" y="200" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Edit</text>
+  <text x="80" y="200" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Delete</text>
+  <rect x="16" y="228" width="328" height="120" rx="10" fill="#e0e0e0"/>
+  <text x="32" y="256" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#333333" text-anchor="start">List name</text>
+  <rect x="32" y="270" width="220" height="8" rx="4" fill="#bdbdbd"/>
+  <text x="32" y="300" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="start">3 games</text>
+  <text x="32" y="332" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Edit</text>
+  <text x="80" y="332" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Delete</text>
+  <rect x="16" y="360" width="328" height="120" rx="10" fill="#e0e0e0"/>
+  <text x="32" y="388" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#333333" text-anchor="start">List name</text>
+  <rect x="32" y="402" width="220" height="8" rx="4" fill="#bdbdbd"/>
+  <text x="32" y="432" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="start">3 games</text>
+  <text x="32" y="464" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Edit</text>
+  <text x="80" y="464" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Delete</text>
+  <rect x="16" y="492" width="328" height="120" rx="10" fill="#e0e0e0"/>
+  <text x="32" y="520" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#333333" text-anchor="start">List name</text>
+  <rect x="32" y="534" width="220" height="8" rx="4" fill="#bdbdbd"/>
+  <text x="32" y="564" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="start">3 games</text>
+  <text x="32" y="596" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Edit</text>
+  <text x="80" y="596" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Delete</text>
+  </g>
+  <rect x="1.5" y="1.5" width="357" height="757" rx="17" fill="none" stroke="#333333" stroke-width="3"/>
+</svg>
