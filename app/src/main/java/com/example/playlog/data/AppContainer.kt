@@ -9,11 +9,11 @@ import com.example.playlog.data.firebase.FirebaseReviewRepository
 import com.example.playlog.data.steam.SteamCatalogRepository
 
 object AppContainer {
-    val auth: AuthRepository by lazy { FirebaseAuthRepository() }
-    val profiles: ProfileRepository by lazy { FirebaseProfileRepository() }
-    val library: LibraryRepository by lazy { FirebaseLibraryRepository() }
-    val reviews: ReviewRepository by lazy { FirebaseReviewRepository() }
-    val lists: ListRepository by lazy { FirebaseListRepository() }
-    val friends: FriendRepository by lazy { FirebaseFriendRepository() }
+    var auth: AuthRepository = FirebaseAuthRepository()
+    var profiles: ProfileRepository = FirebaseProfileRepository()
+    var library: LibraryRepository = FirebaseLibraryRepository()
+    var reviews: ReviewRepository = FirebaseReviewRepository()
+    var lists: ListRepository = FirebaseListRepository()
+    var friends: FriendRepository = FirebaseFriendRepository()
     val catalog: CatalogRepository by lazy { SteamCatalogRepository() }
 }
