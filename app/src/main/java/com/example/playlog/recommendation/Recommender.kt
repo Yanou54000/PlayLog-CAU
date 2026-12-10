@@ -122,12 +122,12 @@ object Recommender {
      *
      * @param profile score of each genre
      * @param game the game
-     * @return "Because you like <genre>", or "Popular on Steam" when no genre of the game is liked
+     * @return "Because you like <genre>", or "Popular right now" when no genre of the game is liked
      */
     private fun reason(profile: Map<String, Double>, game: Game): String {
         val best = game.genres
             .filter { (profile[it.slug] ?: 0.0) > 0 }
             .maxByOrNull { profile[it.slug] ?: 0.0 }
-        return if (best == null) "Popular on Steam" else "Because you like ${best.name}"
+        return if (best == null) "Popular right now" else "Because you like ${best.name}"
     }
 }

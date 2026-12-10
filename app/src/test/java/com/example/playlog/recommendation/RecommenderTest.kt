@@ -231,8 +231,8 @@ class RecommenderTest {
     fun reason_is_popular_when_no_genre_is_liked() {
         val profile = mapOf("puzzle" to -2.0, "action" to 0.0)
         val disliked = Recommender.rank(profile, listOf(game(1, listOf(puzzle, action))), emptySet())
-        assertEquals("Popular on Steam", disliked.single().reason)
+        assertEquals("Popular right now", disliked.single().reason)
         val coldStart = Recommender.rank(emptyMap(), listOf(game(2, listOf(action))), emptySet())
-        assertEquals("Popular on Steam", coldStart.single().reason)
+        assertEquals("Popular right now", coldStart.single().reason)
     }
 }

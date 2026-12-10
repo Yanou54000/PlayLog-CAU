@@ -59,7 +59,7 @@ import kotlinx.coroutines.CancellationException
  * Game page: info, status in the library, stars, review, lists and the reviews of other players.
  * Reviews written by friends come first, with a Friend badge.
  *
- * @param gameId Steam id of the game
+ * @param gameId catalog id of the game (see GameSource)
  * @param onBack called when the back arrow is tapped
  */
 @Composable
@@ -222,7 +222,7 @@ private fun newEntry(game: Game, status: GameStatus) = LibraryEntry(
 )
 
 /**
- * Name of a game with its heart, then its release date, genres, platforms and Steam score.
+ * Name of a game with its heart, then its release date, genres, platforms, store and user score.
  *
  * @param game the game
  * @param inLists true when the game is in at least one list of the user, which fills the heart
@@ -247,8 +247,9 @@ private fun GameInfo(game: Game, inLists: Boolean, onHeart: () -> Unit) {
     if (game.platforms.isNotEmpty()) {
         Text("Platforms: " + game.platforms.joinToString(", "), style = MaterialTheme.typography.bodyMedium)
     }
+    Text("Store: ${game.source.label}", style = MaterialTheme.typography.bodyMedium)
     if (game.rating > 0) {
-        Text("Steam user score: %.1f / 5".format(game.rating), style = MaterialTheme.typography.bodyMedium)
+        Text("${game.source.label} user score: %.1f / 5".format(game.rating), style = MaterialTheme.typography.bodyMedium)
     }
 }
 

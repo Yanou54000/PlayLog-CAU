@@ -83,7 +83,7 @@ internal object CurrentUser {
  * Saves an action in the activities collection so friends see it in their feed.
  *
  * @param type kind of action
- * @param gameId Steam id of the game
+ * @param gameId catalog id of the game (see GameSource)
  * @param gameName name of the game
  * @param detail status, rating or start of the review
  */

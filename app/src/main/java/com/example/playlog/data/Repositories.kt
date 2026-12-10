@@ -62,7 +62,7 @@ interface LibraryRepository {
     /**
      * Reads one game of the library.
      *
-     * @param gameId Steam id of the game
+     * @param gameId catalog id of the game (see GameSource)
      * @return the entry, or null if the game is not in the library
      */
     suspend fun getEntry(gameId: Int): LibraryEntry?
@@ -77,7 +77,7 @@ interface LibraryRepository {
     /**
      * Removes a game from the library, and the review of it if there is one.
      *
-     * @param gameId Steam id of the game
+     * @param gameId catalog id of the game (see GameSource)
      */
     suspend fun removeEntry(gameId: Int)
 }
@@ -86,7 +86,7 @@ interface ReviewRepository {
     /**
      * Reads every review written about a game.
      *
-     * @param gameId Steam id of the game
+     * @param gameId catalog id of the game (see GameSource)
      * @return the reviews, newest first
      */
     suspend fun reviewsForGame(gameId: Int): List<Review>
@@ -102,7 +102,7 @@ interface ReviewRepository {
     /**
      * Reads the review the logged-in user wrote about a game.
      *
-     * @param gameId Steam id of the game
+     * @param gameId catalog id of the game (see GameSource)
      * @return the review, or null if there is none
      */
     suspend fun myReview(gameId: Int): Review?
@@ -111,7 +111,7 @@ interface ReviewRepository {
      * Writes or replaces the review of the logged-in user. Friends see it in their feed. Throws if the text
      * is empty or the rating is not 1 to 5.
      *
-     * @param gameId Steam id of the game
+     * @param gameId catalog id of the game (see GameSource)
      * @param gameName name of the game, kept so the review can be shown without calling Steam
      * @param rating number of stars, 1 to 5
      * @param text text of the review
@@ -121,7 +121,7 @@ interface ReviewRepository {
     /**
      * Deletes the review the logged-in user wrote about a game.
      *
-     * @param gameId Steam id of the game
+     * @param gameId catalog id of the game (see GameSource)
      */
     suspend fun deleteReview(gameId: Int)
 }
@@ -179,7 +179,7 @@ interface ListRepository {
      * Removes a game from a list.
      *
      * @param listId id of the list
-     * @param gameId Steam id of the game
+     * @param gameId catalog id of the game (see GameSource)
      */
     suspend fun removeGame(listId: String, gameId: Int)
 }
@@ -248,7 +248,8 @@ interface FriendRepository {
 
 interface CatalogRepository {
     /**
-     * Reads the most played games on Steam over the last two weeks.
+     * Reads the games played most right now: the top of Steam over the last two weeks, the trending games
+     * of GOG and the most popular games of FreeToGame.
      *
      * @param page page number, starting at 1, 20 games per page
      * @return the games of this page
@@ -256,19 +257,19 @@ interface CatalogRepository {
     suspend fun popular(page: Int = 1): List<Game>
 
     /**
-     * Searches the Steam store by game name.
+     * Searches the stores by game name.
      *
      * @param query text typed by the user
-     * @param page page number, only page 1 has results
+     * @param page page number, starting at 1; Steam and FreeToGame only answer page 1
      * @return the matching games
      */
     suspend fun search(query: String, page: Int = 1): List<Game>
 
     /**
-     * Reads everything about one game: description, genres, platforms and rating. Throws if Steam does not
-     * know the game.
+     * Reads everything about one game: description, genres, platforms and rating. Throws if the store of the
+     * game does not know it.
      *
-     * @param id Steam id of the game
+     * @param id catalog id of the game (see GameSource)
      * @return the game
      */
     suspend fun gameDetails(id: Int): Game

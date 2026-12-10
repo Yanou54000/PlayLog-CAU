@@ -44,7 +44,7 @@ import com.example.playlog.ui.components.gameSubtitle
 import kotlinx.coroutines.CancellationException
 
 /**
- * Search tab: find a Steam game by its name, or browse the popular games of one genre. The last search
+ * Search tab: find a game on Steam, GOG or FreeToGame by its name, or browse the popular games of one genre. The last search
  * is still there when coming back from a game page.
  *
  * @param onOpenGame called with the game id when a game is tapped
@@ -141,7 +141,7 @@ fun SearchScreen(onOpenGame: (Int) -> Unit) {
 }
 
 /**
- * Genre button that opens the list of Steam genres, with a Clear button once a genre is chosen.
+ * Genre button that opens the list of genres, with a Clear button once a genre is chosen.
  *
  * @param selected slug of the chosen genre, or null
  * @param onPick called with the slug of the genre the user picks

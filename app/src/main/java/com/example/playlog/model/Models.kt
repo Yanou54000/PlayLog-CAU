@@ -11,7 +11,38 @@ data class Game(
     val genres: List<Genre>,
     val platforms: List<String> = emptyList(),
     val description: String = ""
-)
+) {
+    /** Store the game comes from, read from its id. */
+    val source: GameSource get() = GameSource.of(id)
+}
+
+/**
+ * Store a game of the catalog comes from. All stores share one Int id, so ids are split in ranges:
+ * Steam app ids stay as they are (they are far below a billion), GOG product ids are all above a billion,
+ * and FreeToGame ids are stored negative.
+ */
+enum class GameSource(val label: String) {
+    STEAM("Steam"),
+    GOG("GOG"),
+    FREE_TO_GAME("FreeToGame");
+
+    companion object {
+        /** Smallest GOG product id. */
+        const val GOG_FIRST_ID = 1_000_000_000
+
+        /**
+         * Finds the store of a game.
+         *
+         * @param id id of the game in the catalog
+         * @return the store
+         */
+        fun of(id: Int): GameSource = when {
+            id < 0 -> FREE_TO_GAME
+            id >= GOG_FIRST_ID -> GOG
+            else -> STEAM
+        }
+    }
+}
 
 enum class GameStatus(val label: String) {
     WANT_TO_PLAY("Want to Play"),

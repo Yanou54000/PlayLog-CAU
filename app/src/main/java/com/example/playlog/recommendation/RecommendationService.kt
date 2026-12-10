@@ -8,7 +8,7 @@ object RecommendationService {
 
     /**
      * Builds the recommendations of the home screen. It reads the library and the favourite genres, asks
-     * Steam for games of the 3 best liked genres (popular games for a new user), then ranks them with
+     * the catalog for games of the 3 best liked genres (popular games for a new user), then ranks them with
      * Recommender.
      *
      * @return up to 10 games, or an empty list if nobody is logged in

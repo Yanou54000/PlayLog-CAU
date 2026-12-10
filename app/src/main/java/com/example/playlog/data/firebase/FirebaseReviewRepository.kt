@@ -11,7 +11,7 @@ class FirebaseReviewRepository : ReviewRepository {
     /**
      * Builds the id of a review. One user has one review per game.
      *
-     * @param gameId Steam id of the game
+     * @param gameId catalog id of the game (see GameSource)
      * @return "{uid}_{gameId}"
      */
     private fun docId(gameId: Int) = "${requireUid()}_$gameId"
