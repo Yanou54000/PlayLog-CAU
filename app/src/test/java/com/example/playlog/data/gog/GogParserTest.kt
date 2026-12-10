@@ -85,6 +85,13 @@ class GogParserTest {
     }
 
     @Test
+    fun summary_skipsHeadingsAndBullets() {
+        val html = "<b>Ultimate Edition includes:<br>- Origins <br>- Awakening Expansion Pack</b><br><br>" +
+            "<b>Dragon Age: Origins</b><br>You are a Grey Warden.<br><br>Fight for Thedas."
+        assertEquals("You are a Grey Warden. Fight for Thedas.", GogParser.summary(html))
+    }
+
+    @Test
     fun summary_cutsAfterASentence() {
         val text = "This first sentence is long enough here. " + "word ".repeat(200)
         val s = GogParser.summary(text, 100)

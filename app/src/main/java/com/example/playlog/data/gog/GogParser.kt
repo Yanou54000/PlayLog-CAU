@@ -110,21 +110,28 @@ object GogParser {
     }
 
     /**
-     * Turns a long HTML description into plain text of a few sentences.
+     * Turns a long HTML description into plain text of a few sentences. Short lines that are not sentences,
+     * such as headings and bullet lists ("- Awakening Expansion Pack"), are left out.
      *
      * @param html description with HTML
      * @param max maximum number of characters
      * @return the start of the text, cut after a sentence when it is too long
      */
     fun summary(html: String, max: Int = 600): String {
-        val text = SteamParser.plainText(html.replace(Regex("""<br\s*/?>|</p>|</li>""", RegexOption.IGNORE_CASE), " "))
-            .replace(Regex("""\s+"""), " ")
-            .trim()
+        val lines = SteamParser.plainText(html.replace(BLOCK_END, "\n"))
+            .lines()
+            .map { it.replace(Regex("""\s+"""), " ").trim() }
+            .filter { it.isNotEmpty() }
+        val sentences = lines.filter { it.length >= MIN_PROSE_LINE || it.last() in ".!?…\"'”" }
+        val text = sentences.ifEmpty { lines }.joinToString(" ")
         if (text.length <= max) return text
         val cut = text.substring(0, max)
         val end = cut.lastIndexOf(". ")
         return if (end > max / 3) cut.substring(0, end + 1) else cut.trimEnd() + "…"
     }
+
+    private val BLOCK_END = Regex("""<br\s*/?>|</p>|<li[^>]*>|</li>|</h\d>|</div>""", RegexOption.IGNORE_CASE)
+    private const val MIN_PROSE_LINE = 80
 
     private fun platforms(systems: List<String>) = listOfNotNull(
         "Windows".takeIf { "windows" in systems },
