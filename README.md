@@ -47,7 +47,12 @@ Without `google-services.json` the app builds but shows a "Firebase is not confi
 ```
 ./gradlew assembleDebug        # APK in app/build/outputs/apk/debug/
 ./gradlew testDebugUnitTest    # unit tests (recommendation algorithm, parsing)
+./gradlew connectedDebugAndroidTest  # UI tests of every user journey, on a running emulator
 ```
+
+The UI tests replace Firebase with in-memory data, so they never touch real accounts. They still need
+`google-services.json` (without it the app stops on the "Firebase is not configured" screen) and internet,
+because games come from the real Steam API.
 
 If `java` is not found, use Android Studio's JDK:
 `export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"`.
