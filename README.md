@@ -14,6 +14,11 @@ Team project for *Application Development for Mobile Computer* (CAU, Fall 2026).
 | Alexandre Guillaud | Recommendation algorithm |
 | Sami Hamrouni | Frontend and UX (Jetpack Compose) |
 
+## Download the app
+
+[**PlayLog.apk** (v0.2.0)](https://github.com/Yanou54000/PlayLog-CAU/releases/download/v0.2.0/PlayLog.apk),
+ready to install on a phone or emulator with Android 14 or later.
+
 ## Test account
 
 To try the app without signing up, log in with:
